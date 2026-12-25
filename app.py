@@ -1,8 +1,13 @@
 import os
 import json
+import docx
 import streamlit as st
 from openai import OpenAI
+from pypdf import PdfReader
 from dotenv import load_dotenv
+
+st.set_page_config(page_title="English Helper", page_icon="icon_eng.png", layout="wide")
+
 
 load_dotenv()
 client = OpenAI(
@@ -40,22 +45,37 @@ def analyze_text(text: str):
     return json.loads(response.choices[0].message.content)
 
 
-
-st.set_page_config(page_title="English Helper", page_icon="📚", layout="wide")
 st.title('Анализ английских текстов')
-st.caption("Загрузите текст на английском, чтобы узнать её уровень (CEFR) и получить список слов для заучивания.")
-uploaded_file = st.file_uploader("Выберите текстовый файл", type=["txt"])
+st.caption("Загрузите текст на английском, чтобы узнать его уровень (CEFR) и получить список слов для заучивания.")
+uploaded_file = st.file_uploader("Выберите текстовый файл", type=["txt", "pdf", "docx"])
 text_area = st.text_area("Или вставьте текст сюда")
+
+def taking_text(file) -> str:
+    file_name = file.name.lower()
+    if file_name.endswith('.txt'):
+        text = file.read().decode('utf-8')
+        return text
+    elif file_name.endswith('.pdf'):
+        reader = PdfReader(file)
+        pages = [page.extract_text() or "" for page in reader.pages]
+        return "\n".join(pages)
+    elif file_name.endswith('.docx'):
+        doc = docx.Document(file)
+        paragraphs = [p.text for p in doc.paragraphs]
+        return "\n".join(paragraphs)
+    else:
+        st.warning('Файл должен быть формата .txt, .docx или .pdf')
+        return ""
 
 if st.button("Проанализировать текст"):
     text_to_analyze = ""
     if uploaded_file is not None:
-        text_to_analyze = uploaded_file.read().decode("utf-8")
+        text_to_analyze = taking_text(uploaded_file)
     elif text_area.strip():
         text_to_analyze = text_area
 
     if text_to_analyze:
-        with st.spinner("ИИ изучает текст..."):
+        with st.spinner("Анализ текста..."):
             data = analyze_text(text_to_analyze)
 
         col1, col2 = st.columns([1, 3])
@@ -67,6 +87,24 @@ if st.button("Проанализировать текст"):
         st.subheader("Словарь для изучения")
         st.dataframe(data["vocabulary"], use_container_width=True)
     else:
-        st.warning("Сначала загрузите файл или вставьте текст!")
+        st.warning("Сначала загрузите файл или вставьте текст")
 
+#управление меню Streamlit сверху экрана
+st.markdown(
+    """
+    <style>
+        [data-testid="stToolbar"] {
+            visibility: hidden;
+            display: none;
+        }
+        #MainMenu {
+            visibility: hidden;
+        }
+        header {
+            visibility: hidden;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
