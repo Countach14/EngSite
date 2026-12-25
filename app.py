@@ -7,7 +7,7 @@ from openai import OpenAI
 from pypdf import PdfReader
 from dotenv import load_dotenv
 
-st.set_page_config(page_title="English Text Helper", page_icon="icon_eng.png", layout="wide")
+st.set_page_config(page_title="Learn Language Helper", page_icon="icon_eng.png", layout="wide")
 
 
 load_dotenv()
@@ -47,8 +47,8 @@ def analyze_text(text: str):
     return json.loads(response.choices[0].message.content)
 
 
-st.title('EngTim - анализ английских текстов')
-st.caption("Загрузите текст на английском, чтобы узнать его уровень (A1-C2) и получить список слов для заучивания.")
+st.title('LangTim - анализ иностранных текстов')
+st.caption("Загрузите текст на любом языке, чтобы узнать его уровень (A1-C2) и получить список слов для заучивания.")
 uploaded_file = st.file_uploader("Выберите текстовый файл", type=["txt", "pdf", "docx"])
 text_area = st.text_area("Или вставьте текст сюда")
 
