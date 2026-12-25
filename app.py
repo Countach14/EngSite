@@ -156,6 +156,18 @@ st.markdown(
     [data-testid="stAlert"] p {{
         color: #3E2723 !important;
     }}
+    
+        /* Главная кнопка "Проанализировать текст" */
+    button[kind="primary"] {{
+        background-color: #8B5A2B !important;
+        border-color: #8B5A2B !important;
+        color: #FFFFFF !important;
+    }}
+    
+    button[kind="primary"]:hover {{
+        background-color: #704822 !important;
+        border-color: #704822 !important;
+    }}
     </style>
 
     """,
