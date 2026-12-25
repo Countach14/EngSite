@@ -2,11 +2,14 @@
 # Основной акцентный цвет (кнопки, рамки при клике, ползунки)
 primaryColor = "#8B5A2B"
 
-# Основной цвет фона страницы
-backgroundColor = "#A9A9A9"
+# Основной цвет фона страницы и таблицы
+backgroundColor = "#FAF6F0"
+
+# Фон шапки таблицы и полос при наведении
+secondaryBackgroundColor = "#EFE6D8"
 
 # Цвет фона боковой панели и карточек/полей ввода
-secondaryBackgroundColor = "#BF9C85"
+secondaryBackgroundColor = "#D2B48C"
 
 # Цвет основного текста
 textColor = "#000000"

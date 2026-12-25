@@ -142,7 +142,23 @@ st.markdown(
         margin-left: 8px;
     }}
     </style>
+    
+    /* Блок пояснения st.info */
+    [data-testid="stAlert"] {{
+        background-color: #FDFBF7 !important;
+        color: #3E2723 !important;
+        border: 1px solid #C8B6A6 !important;
+        border-left: 5px solid #8B5A2B !important;
+        border-radius: 8px;
+    }}
+    
+    /* Цвет текста внутри блока st.info */
+    [data-testid="stAlert"] p {{
+        color: #3E2723 !important;
+    }}
+
     """,
+
     unsafe_allow_html=True
 )
 
