@@ -141,7 +141,7 @@ st.markdown(
         font-weight: 500;
         margin-left: 8px;
     }}
-    </style>
+    
     
     /* Блок пояснения st.info */
     [data-testid="stAlert"] {{
@@ -156,6 +156,7 @@ st.markdown(
     [data-testid="stAlert"] p {{
         color: #3E2723 !important;
     }}
+    </style>
 
     """,
 
