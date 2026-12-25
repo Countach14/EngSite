@@ -96,23 +96,54 @@ with open("theme.png", "rb") as f:
     encoded = base64.b64encode(f.read()).decode()
 
 st.markdown(
-        f"""
-        <style>
-        /* Скрытие верхней панели */
-        [data-testid="stToolbar"] {{ visibility: hidden; display: none; }}
-        #MainMenu {{ visibility: hidden; }}
-        header {{ visibility: hidden; }}
+    f"""
+    <style>
+    /* Скрытие верхней панели */
+    [data-testid="stToolbar"] {{ visibility: hidden; display: none; }}
+    #MainMenu {{ visibility: hidden; }}
+    header {{ visibility: hidden; }}
 
-        /* Фоновое изображение с лёгким белым затемнением (0.75) для читаемости текста */
-        [data-testid="stAppViewContainer"] {{
-            background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)),
-                              url("data:image/png;base64,{encoded}");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }}
-        </style>
-        """,
-        unsafe_allow_html=True
-    )
+    /* Фоновое изображение с лёгким белым затемнением (0.75) для читаемости текста */
+    [data-testid="stAppViewContainer"] {{
+        background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)),
+                          url("data:image/png;base64,{encoded}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }}
+
+    /* Кнопка Upload: цвет #8B5A2B и скрытие английского текста */
+    [data-testid="stFileUploader"] button {{
+        background-color: #8B5A2B !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 8px;
+        font-size: 0 !important;
+        padding: 8px 16px !important;
+    }}
+
+    /* Эффект при наведении на кнопку */
+    [data-testid="stFileUploader"] button:hover {{
+        background-color: #704822 !important;
+        color: #FFFFFF !important;
+    }}
+
+    /* Белый цвет иконки загрузки */
+    [data-testid="stFileUploader"] button svg {{
+        fill: #FFFFFF !important;
+        width: 18px;
+        height: 18px;
+    }}
+
+    /* Новый русский текст на кнопке */
+    [data-testid="stFileUploader"] button::after {{
+        content: "Загрузить файл";
+        font-size: 15px !important;
+        font-weight: 500;
+        margin-left: 8px;
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
