@@ -1,6 +1,7 @@
 import os
 import json
 import docx
+import base64
 import streamlit as st
 from openai import OpenAI
 from pypdf import PdfReader
@@ -89,22 +90,29 @@ if st.button("Проанализировать текст"):
     else:
         st.warning("Сначала загрузите файл или вставьте текст")
 
-#управление меню Streamlit сверху экрана
+
+#Настройки страницы
+with open("theme.png", "rb") as f:
+    encoded = base64.b64encode(f.read()).decode()
+
 st.markdown(
-    """
-    <style>
-        [data-testid="stToolbar"] {
-            visibility: hidden;
-            display: none;
-        }
-        #MainMenu {
-            visibility: hidden;
-        }
-        header {
-            visibility: hidden;
-        }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
+        f"""
+        <style>
+        /* Скрытие верхней панели */
+        [data-testid="stToolbar"] {{ visibility: hidden; display: none; }}
+        #MainMenu {{ visibility: hidden; }}
+        header {{ visibility: hidden; }}
+
+        /* Фоновое изображение с лёгким белым затемнением (0.75) для читаемости текста */
+        [data-testid="stAppViewContainer"] {{
+            background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)),
+                              url("data:image/png;base64,{encoded}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
 
