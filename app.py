@@ -7,7 +7,7 @@ from openai import OpenAI
 from pypdf import PdfReader
 from dotenv import load_dotenv
 
-st.set_page_config(page_title="English Helper", page_icon="icon_eng.png", layout="wide")
+st.set_page_config(page_title="English Text Helper", page_icon="icon_eng.png", layout="wide")
 
 
 load_dotenv()
@@ -21,15 +21,14 @@ def analyze_text(text: str):
     Ты опытный преподаватель английского. 
     Проанализируй текст пользователя: 
     1) Определи уровень по шкале CEFR (A1-C2) и объясни почему; 
-    2) Выпиши 10-20 полезных слов/фраз из текста
+    2) Выпиши 10-20 слов/фраз из текста для заучивания, давая пользователю слова и фразы, которые позволят расширить словарный запас по теме текста
     Верни ответ строго в формате JSON со следующими ключами:
 {
-  "cefr_level": "уровень от A1 до C2",
-  "explanation": "краткое объяснение уровня в 2-3 предложениях",
+  "cefr_level": "Уровень от A1 до C2",
+  "explanation": "Одно предложение - о чем текст, 2-3 предложения почему такой уровень",
   "vocabulary": [
     {
       "word": "слово или фраза",
-      "transcription": "транскрипция",
       "translation": "перевод",
       "example": "пример предложения из текста"
     }
@@ -41,13 +40,13 @@ def analyze_text(text: str):
         model="gemini-3.5-flash-lite",
         messages = [{'role':'system', 'content':system_prompt}, {'role':'user', 'content':text}],
         response_format = {"type": "json_object"},
-        temperature = 0.2
+        temperature = 0.3
     )
     return json.loads(response.choices[0].message.content)
 
 
-st.title('Анализ английских текстов')
-st.caption("Загрузите текст на английском, чтобы узнать его уровень (CEFR) и получить список слов для заучивания.")
+st.title('EngTim - анализ английских текстов')
+st.caption("Загрузите текст на английском, чтобы узнать его уровень (A1-C2) и получить список слов для заучивания.")
 uploaded_file = st.file_uploader("Выберите текстовый файл", type=["txt", "pdf", "docx"])
 text_area = st.text_area("Или вставьте текст сюда")
 
