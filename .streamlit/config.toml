@@ -1,6 +1,6 @@
 [theme]
 # Основной акцентный цвет (кнопки, рамки при клике, ползунки)
-primaryColor = "#C6A285"
+primaryColor = "#F5F5DC"
 
 # Основной цвет фона страницы
 backgroundColor = "#A9A9A9"
