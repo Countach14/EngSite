@@ -1,12 +1,12 @@
 [theme]
 # Основной акцентный цвет (кнопки, рамки при клике, ползунки)
-primaryColor = "#2F4F4F"
+primaryColor = "#C6A285"
 
 # Основной цвет фона страницы
 backgroundColor = "#A9A9A9"
 
 # Цвет фона боковой панели и карточек/полей ввода
-secondaryBackgroundColor = "#008080"
+secondaryBackgroundColor = "#BF9C85"
 
 # Цвет основного текста
 textColor = "#000000"
