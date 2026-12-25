@@ -68,7 +68,7 @@ def taking_text(file) -> str:
         st.warning('Файл должен быть формата .txt, .docx или .pdf')
         return ""
 
-if st.button("Проанализировать текст"):
+if st.button("Проанализировать текст", type = 'primary'):
     text_to_analyze = ""
     if uploaded_file is not None:
         text_to_analyze = taking_text(uploaded_file)
